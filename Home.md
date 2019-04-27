@@ -16,7 +16,7 @@ The CT is applicable to a broad class of dynamic systems, but features additiona
 * standard solver interfaces
 * auto-differentiable rigid-body dynamics
 
-Please find the documentation [here](https://adrlab.bitbucket.io/ct)
+Please find the documentation [here](https://ethz-adrl.github.io/ct/)
 
 
 [![Video1](https://img.youtube.com/vi/Y7-1CBqs4x4/0.jpg)](https://www.youtube.com/embed/Y7-1CBqs4x4)
