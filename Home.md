@@ -1,8 +1,12 @@
-Welcome to the control-toolbox wiki!
+
 # Control Toolbox
 
 This is the Control Toolbox (CT), an open-source C++ library for efficient modelling, control, 
 estimation, trajectory optimization and model predictive control.
+
+
+Shortcut to the [**quickstart**](../Quickstart) 
+
 
 The CT is applicable to a broad class of dynamic systems, but features additional modelling tools specially designed for robotics. It's main focus is
 
