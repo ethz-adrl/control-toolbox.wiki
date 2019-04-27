@@ -47,6 +47,19 @@
   `cd ~/catkin_ws` \
   `source devel/setup.bash` \
   `rosrun ct_optcon ex_NLOC` \
+   which will print some iteration output and finally display the following \
+   <img src="https://i.imgur.com/Z0HJfP2.png" width="600"  /> \
+   These are trajectories for driving a simple mass-spring-damper system to a goal config, optimized using the iLQR algorithm.
+
+   If you are intersted in state estimation, run 
   `rosrun ct_optcon ex_KalmanFiltering`
+   As a result, you should see this: \
+    <img src="https://i.imgur.com/oidDttt.png" width="600"  /> \
+  The plot shows state estimates for a simple mass-spring damper system, where given trajectories are disturbed with white noise.
+
+For more detailed examples, visit the [getting started](https://ethz-adrl.github.io/ct/getting_started.html) section of the documentation.
+
+
+
 
 
