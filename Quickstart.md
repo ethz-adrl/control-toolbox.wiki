@@ -1,49 +1,70 @@
 # Quick-start - Installation and running an example
 
-### System requirements
+## System requirements
 - Ubuntu 16.04 or 18.04
 - a compiler with C++14 support, e.g. gcc or clang
 
 
-### Installing dependencies and building the library
-
- - install ROS, please follow the steps in <a href="http://wiki.ros.org/Installation/Ubuntu"> this tutorial</a> for your Linux distribution.
-
+## Installing dependencies 
  - install <a href="http://eigen.tuxfamily.org/index.php?title=Main_Page">Eigen 3</a> via \
-`sudo apt-get update` \
-`sudo apt-get install libeigen3-dev`
+`  sudo apt-get update `\
+  `sudo apt-get install libeigen3-dev `
 
  - install boost \
- `sudo apt-get install libboost-all-dev`
+` sudo apt-get install libboost-all-dev`
 
- - install a build system of your choice, e.g. <a href="http://catkin-tools.readthedocs.io/en/latest/verbs/catkin_build.html">catkin_tools</a> \
- `sudo sh -c 'echo deb http://packages.ros.org/ros/ubuntu `lsb_release -sc` main > /etc/apt/sources.list.d/ros-latest.list' `\
- `wget http://packages.ros.org/ros.key -O - | sudo apt-key add -` \
- `sudo apt-get update` \
- `sudo apt-get install python-catkin-tools`
-
- - create a catkin workspace and initialize it \
- `mkdir -p ~/catkin_ws/src` \
- `cd ~/catkin_ws` \
- `catkin init`
-
- - clone the <a href="https://github.com/ethz-asl/kindr">kindr</a> library \
-  `cd ~/catkin_ws/src` \
+ - clone the <a href="https://github.com/ethz-asl/kindr">kindr</a> library into your workspace \
+`  cd ~/your_workspace/src` \
   `git clone https://github.com/ANYbotics/kindr.git`
 
- - finally, clone the control toolbox and build your workspace \
-  `cd ~/catkin_ws/src` \
-  `git clone https://github.com/ethz-adrl/control-toolbox.git` \
-  `catkin build -DCMAKE_BUILD_TYPE=Release`
+ - finally, clone the control toolbox into your workspace \
+`  cd ~/your_workspace/src` \
+  `git clone https://github.com/ethz-adrl/control-toolbox.git`
 
 
-### Run an example
+## Building the library
 
- - if you would like to run an example, build the library with \
-  `cd ~/catkin_ws` \
-  `catkin build -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=true`
- 
- - Now, try to run the examples, e.g. the optimal control and optimal filtering examples: \
+### For ROS or catkin users
+#### Compiling the Library
+It is assumed that you have a valid catkin-workspace set up, e.g. using <a href="https://catkin-tools.readthedocs.io/en/latest/">catkin tools</a>.
+Then, execute the following steps.
+
+`cd ~/your_workspace` \
+`catkin build -DCMAKE_BUILD_TYPE=Release`
+
+#### Building and running examples
+To build an run the examples, e.g. the optimal control and optimal filtering examples: \
+`cd ~/your_workspace` \
+`catkin build -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=true` \
+`source devel/setup.bash` \
+`rosrun ct_optcon ex_NLOC` \
+`rosrun ct_optcon ex_KalmanFiltering`
+
+
+### Using plain cmake
+#### Compiling the Library
+First, make sure you build and install the kindr-library, see <a href="https://github.com/ANYbotics/kindr#building">here</a>.  
+Then go to your local clone of the control toolbox and run the build script: \
+`cd your_workspace/control-toolbox/ct` \
+`chmod 775 build_ct.sh` \
+`./build_ct.sh -DCMAKE_BUILD_TYPE=Release` 
+
+#### Building and running examples
+Then go to your local clone of the control toolbox and run the build script with the following flags. \
+`cd your_workspace/control-toolbox/ct` \
+`./build_ct.sh -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=true` 
+
+This creates a /build subdirectory in every single CT-project, where the examples will be located.
+For running the nonlinear optimal control or filtering examples, for instance, go to your workspace an run \
+`./src/control-toolbox/ct_optcon/build/examples/ex_NLOC` \
+`./src/control-toolbox/ct_optcon/build/examples/ex_KalmanFiltering`
+
+
+
+
+
+### Example output 
+Try to run the examples, e.g. the optimal control and optimal filtering examples: \
   `cd ~/catkin_ws` \
   `source devel/setup.bash` \
   `rosrun ct_optcon ex_NLOC` \
