@@ -78,9 +78,7 @@ Try to run the examples, e.g. the optimal control and optimal filtering examples
     <img src="https://i.imgur.com/oidDttt.png" width="600"  /> \
   The plot shows state estimates for a simple mass-spring damper system, where given trajectories are disturbed with white noise.
 
-For more detailed examples, visit the [getting started](https://ethz-adrl.github.io/ct/getting_started.html) section of the documentation.
-
-
+For more detailed examples, visit the [getting started](https://ethz-adrl.github.io/ct/ct_doc/doc/html/getting_started.html) section of the documentation.
 
 
 
